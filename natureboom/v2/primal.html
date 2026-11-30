@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Primal Boom — Men's Vitality Support | Natureboom</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+.hero{position:relative;overflow:hidden;padding:50px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;position:relative;z-index:1}
+.hero .pic{position:relative;display:grid;place-items:center;min-height:620px}
+.hero .pic .ring{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#F4E9E3 60%,transparent 70%)}
+.hero .pic img{position:relative;width:360px;filter:drop-shadow(0 50px 50px rgba(27,36,87,.35));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.hero h1{font-size:clamp(46px,5.6vw,80px);line-height:.95;font-weight:900}
+.rating{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--navy);margin:16px 0}
+.ben{list-style:none;display:grid;gap:10px;margin:22px 0;font-weight:600;font-size:16px}
+.ben li:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--iris);color:#fff;font-size:12px;margin-right:12px;font-weight:800}
+.opts{display:grid;gap:12px;margin:24px 0}
+.opt{display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 20px;cursor:pointer;transition:.2s;position:relative}
+.opt.sel{border-color:#8A4DFF;box-shadow:0 0 0 4px #8A4DFF22}
+.opt b{display:block;font-size:16px}.opt small{color:var(--muted)}
+.opt .pr{text-align:right;font-weight:800;font-size:20px;color:var(--navy)}.opt .pr s{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.opt .badge{position:absolute;top:-12px;left:18px;background:var(--iris);color:#fff;font-size:10px;letter-spacing:.14em;padding:5px 10px;border-radius:999px;font-weight:800}
+.strip{background:var(--navy);color:#fff;padding:26px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;font-weight:700;font-size:14px}
+.strip b{display:block;font-family:Fraunces,serif;font-size:30px;background:var(--iris);-webkit-background-clip:text;background-clip:text;color:transparent}
+.problem{background:var(--blush)}
+.problem .cols{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.problem .big{font-family:Fraunces,serif;font-size:clamp(28px,3vw,40px);line-height:1.2;color:var(--navy);font-weight:600}
+.problem .big em{font-style:italic;color:var(--violet)}
+.problem p{color:var(--muted);line-height:1.7;font-size:17px;margin-top:18px}
+.ing{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.ing .i{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:.3s;position:relative;overflow:hidden}
+.ing .i:before{content:"";position:absolute;inset:auto -30% -50% -30%;height:60%;background:var(--iris);opacity:0;border-radius:50%;filter:blur(30px);transition:.4s}
+.ing .i:hover{transform:translateY(-6px);box-shadow:var(--shadow)}.ing .i:hover:before{opacity:.25}
+.ing .d{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+.ing h3{font-size:24px;margin:8px 0 10px}.ing p{color:var(--muted);line-height:1.6;font-size:15px;position:relative}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.steps .s{padding:30px;border-radius:var(--r);background:var(--navy);color:#fff}
+.steps .n{font-family:Fraunces,serif;font-size:60px;font-weight:900;line-height:1;background:var(--iris);-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps h3{color:#fff;font-size:24px;margin:10px 0}.steps p{opacity:.8;line-height:1.6}
+.cmp{width:100%;border-collapse:collapse;margin-top:50px;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.cmp th,.cmp td{padding:18px 22px;text-align:center;border-bottom:1px solid var(--line);font-size:15px}
+.cmp th:first-child,.cmp td:first-child{text-align:left;font-weight:700}
+.cmp thead th{background:var(--blush);font-family:Fraunces,serif;font-size:18px;color:var(--navy)}
+.cmp thead th.us{background:var(--navy);color:#fff}
+.cmp td.us{background:#F6F0FF;font-weight:800;color:var(--violet)}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.rev .r{background:#fff;border-radius:var(--r);padding:30px;border:1px solid var(--line)}
+.rev p{line-height:1.6;font-size:16px;margin-top:12px}.rev .who{margin-top:18px;font-weight:800;font-size:13px;color:var(--navy)}.rev .who small{display:block;color:var(--muted);font-weight:500}
+.guar{background:var(--blush)}
+.guar .box{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:34px;padding:50px;box-shadow:var(--shadow)}
+.guar .seal{width:200px;height:200px;border-radius:50%;background:var(--iris);display:grid;place-items:center;text-align:center;color:#fff;font-family:Fraunces,serif;font-weight:900;font-size:22px;line-height:1.1;box-shadow:0 30px 50px -20px rgba(122,61,200,.6)}
+.guar .seal small{display:block;font-family:Manrope;font-size:11px;letter-spacing:.2em;font-weight:800;margin-top:8px}
+.final{background:var(--navy);color:#fff;text-align:center}
+.final h2{color:#fff;font-size:clamp(40px,5vw,72px)}
+.final p{opacity:.85;font-size:18px;max-width:620px;margin:18px auto 34px;line-height:1.6}
+.sticky{position:fixed;bottom:0;left:0;right:0;background:rgba(251,246,242,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:12px 0;z-index:60;transform:translateY(100%);transition:.4s}
+.sticky.on{transform:none}
+.sticky .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.sticky img{height:54px}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}.hero .pic{min-height:420px}.hero .pic img{width:240px}.hero .pic .ring{width:380px;height:380px}.strip .wrap{grid-template-columns:1fr 1fr}.problem .cols,.ing,.steps,.rev{grid-template-columns:1fr}.guar .box{grid-template-columns:1fr;text-align:center}.guar .seal{margin:auto}.sticky .wrap span{display:none}}
+</style>
+</head>
+<body>
+<div class="ticker"><div><span>Free US shipping over $75</span><span><i>◆</i></span><span>60-day money-back guarantee</span><span><i>◆</i></span><span>Made in USA · GMP-certified</span><span><i>◆</i></span><span>4.8 ★ · 3,100+ reviews</span><span><i>◆</i></span><span>Free US shipping over $75</span><span><i>◆</i></span><span>60-day money-back guarantee</span><span><i>◆</i></span><span>Made in USA · GMP-certified</span><span><i>◆</i></span><span>4.8 ★ · 3,100+ reviews</span><span><i>◆</i></span></div></div>
+<header><nav class="wrap">
+  <a class="logo" href="index.html"><span class="nb">NB</span>natureboom</a>
+  <ul><li><a href="#ingredients">Ingredients</a></li><li><a href="#how">How it works</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <a class="cartbtn" href="#buy">Buy now</a>
+</nav></header>
+
+<section class="hero" id="buy">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="pic"><div class="ring"></div><img src="img/primal2.webp" alt="Primal Boom bottle"></div>
+    <div>
+      <div class="kicker">Men's Vitality Support · 60 capsules</div>
+      <h1 style="margin-top:12px">Primal <span class="iris">Boom</span></h1>
+      <div class="rating"><span class="stars">★★★★★</span> 4.8 · 3,112 verified reviews</div>
+      <p class="sub">The daily driver for men over 35 who want their edge back. Six botanicals at the doses the research actually used — for healthy testosterone, drive, stamina and lean muscle.</p>
+      <ul class="ben"><li>Supports healthy testosterone levels*</li><li>Energy, drive & stamina — without stimulants</li><li>Lean muscle, strength & faster recovery</li><li>Mood, focus and confidence</li></ul>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,1,42.95)"><div><b>1 bottle · 30-day supply</b><small>Try it</small></div><div class="pr">$42.95<s>$59</s></div></div>
+        <div class="opt sel" onclick="pick(this,3,109.95)"><span class="badge">MOST POPULAR · SAVE 38%</span><div><b>3 bottles · 90-day supply</b><small>$36.65 / bottle · free US shipping</small></div><div class="pr">$109.95<s>$177</s></div></div>
+        <div class="opt" onclick="pick(this,6,189.95)"><span class="badge" style="background:var(--navy)">BEST VALUE · SAVE 46%</span><div><b>6 bottles · 180-day supply</b><small>$31.66 / bottle · free US shipping + free Sleep Boom</small></div><div class="pr">$189.95<s>$354</s></div></div>
+      </div>
+      <button class="btn iris-btn big" style="width:100%" onclick="buy()">Add to cart — <span id="ptotal">$109.95</span> →</button>
+      <div class="trust" style="margin-top:18px;justify-content:center"><span>60-day guarantee</span><span>Secure checkout</span><span>Ships in 24h</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="wrap"><div><b>6</b>clinically-studied botanicals</div><div><b>0</b>stimulants, fillers or dyes</div><div><b>3,112</b>verified reviews</div><div><b>60</b>day money-back guarantee</div></div></div>
+
+<section class="sec problem"><div class="wrap cols">
+  <div class="reveal"><div class="kicker">The problem</div>
+    <div class="big" style="margin-top:14px">After 35, most men lose about <em>1% of their testosterone every year</em>. You don't notice the first few. You notice the tenth.</div></div>
+  <div class="reveal"><p>Slower mornings. Softer workouts. The 3pm wall. Less drive — in the gym and out of it. It creeps in quietly, and most “men's formulas” answer it with caffeine and a pixie-dusting of herbs at doses that can't possibly do anything.</p>
+    <p>Primal Boom was built the other way round: start from what the studies actually used, then fit it into two capsules a day.</p></div>
+</div></section>
+
+<section class="sec" id="ingredients"><div class="wrap">
+  <div class="reveal"><div class="kicker">Inside every capsule</div><h2 class="title">Six botanicals. <span class="iris">Real doses.</span></h2><p class="sub">No proprietary blends hiding the numbers. What's on the label is what's in the bottle.</p></div>
+  <div class="ing">
+    <div class="i reveal"><div class="d">400 mg</div><h3>Tongkat Ali</h3><p>The cornerstone. Standardised Eurycoma longifolia root, studied for its support of healthy testosterone, stress hormones and vitality in men.</p></div>
+    <div class="i reveal"><div class="d">600 mg</div><h3>Fenugreek</h3><p>Standardised seed extract traditionally used to support libido, strength and healthy free testosterone.</p></div>
+    <div class="i reveal"><div class="d">500 mg</div><h3>Ashwagandha KSM-66®</h3><p>The adaptogen for stress, recovery and sleep quality — because cortisol is testosterone's natural enemy.</p></div>
+    <div class="i reveal"><div class="d">500 mg</div><h3>Maca Root</h3><p>Peruvian black maca for energy, stamina and drive — without a single milligram of caffeine.</p></div>
+    <div class="i reveal"><div class="d">15 mg</div><h3>Zinc (picolinate)</h3><p>The mineral your body needs to produce testosterone in the first place. Most men are short on it.</p></div>
+    <div class="i reveal"><div class="d">10 mg</div><h3>Boron + Vitamin D3</h3><p>Supports free testosterone and healthy SHBG levels, with 2,000 IU D3 for the hormone most men are deficient in.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="how" style="padding-top:0"><div class="wrap">
+  <div class="reveal"><div class="kicker">How it works</div><h2 class="title">Two capsules. Every morning.</h2></div>
+  <div class="steps">
+    <div class="s reveal"><div class="n">01</div><h3>Days 1–14</h3><p>Zinc, D3 and maca top up what you're short on. Most men notice steadier morning energy first.</p></div>
+    <div class="s reveal"><div class="n">02</div><h3>Days 15–45</h3><p>Tongkat ali and fenugreek build up in your system. Drive, workout intensity and recovery start to shift.</p></div>
+    <div class="s reveal"><div class="n">03</div><h3>Day 45+</h3><p>Ashwagandha has lowered the stress load. This is where the compounding kicks in — stay consistent.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="reveal"><div class="kicker">Compare</div><h2 class="title">Not another <span class="iris">“T-booster”</span>.</h2></div>
+  <table class="cmp reveal">
+    <thead><tr><th></th><th class="us">Primal Boom</th><th>Typical men's formula</th><th>Caffeine pre-workout</th></tr></thead>
+    <tbody>
+      <tr><td>Clinical doses listed on label</td><td class="us">✓</td><td>Proprietary blend</td><td>—</td></tr>
+      <tr><td>Stimulant-free</td><td class="us">✓</td><td>Sometimes</td><td>✗</td></tr>
+      <tr><td>Supports testosterone*</td><td class="us">✓</td><td>Under-dosed</td><td>✗</td></tr>
+      <tr><td>Stress & cortisol support</td><td class="us">✓ KSM-66</td><td>✗</td><td>Worsens it</td></tr>
+      <tr><td>Third-party tested</td><td class="us">✓ every batch</td><td>Rarely</td><td>Rarely</td></tr>
+      <tr><td>Money-back guarantee</td><td class="us">60 days, no return</td><td>30 days</td><td>✗</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="sec" id="reviews" style="padding-top:0"><div class="wrap">
+  <div class="reveal"><div class="kicker">Reviews</div><h2 class="title">3,112 men can't all be wrong.</h2></div>
+  <div class="rev">
+    <div class="r reveal"><div class="stars">★★★★★</div><p>Week three. Gym sessions feel like they did at 30. I'm not saying it's magic — I'm saying I stopped skipping Thursdays.</p><div class="who">Daniel R., 44<small>Verified buyer · 3-bottle pack</small></div></div>
+    <div class="r reveal"><div class="stars">★★★★★</div><p>What sold me was the label. Real amounts, no blend nonsense. What kept me was waking up before the alarm.</p><div class="who">Marcus T., 51<small>Verified buyer · 6-bottle pack</small></div></div>
+    <div class="r reveal"><div class="stars">★★★★★</div><p>My wife noticed before I did. That's all I'm going to say. Reordered the 6-pack.</p><div class="who">James K., 39<small>Verified buyer · 6-bottle pack</small></div></div>
+  </div>
+</div></section>
+
+<section class="sec guar"><div class="wrap">
+  <div class="box reveal">
+    <div class="seal">60-DAY<br>BOOM<br>GUARANTEE<small>NO BOTTLE RETURN</small></div>
+    <div><h2 class="title" style="font-size:40px">Feel it, or it's free.</h2>
+      <p class="sub">Take Primal Boom every day for 60 days. If you don't feel more like yourself — more drive, more energy, better workouts — email us and we refund every cent. Keep the bottles. No forms, no questions.</p></div>
+  </div>
+</div></section>
+
+<section class="sec faq" id="faq"><div class="wrap">
+  <div class="reveal"><div class="kicker">FAQ</div><h2 class="title">Questions, answered.</h2></div>
+  <details open><summary>How do I take it?</summary><p>Two capsules with breakfast. That's it. No cycling needed, though some men take a week off every 3 months.</p></details>
+  <details><summary>Is it safe? Any side effects?</summary><p>Every ingredient is a well-studied botanical or mineral at a researched dose. It's stimulant-free. If you take prescription medication or have a medical condition, check with your doctor first.</p></details>
+  <details><summary>How fast will I notice something?</summary><p>Energy usually first (1–2 weeks). Drive and workout performance typically 3–6 weeks. The 3- and 6-bottle packs exist because consistency is the whole game.</p></details>
+  <details><summary>Will it show up on a drug test?</summary><p>No. There are no hormones, pro-hormones or banned substances. It's plants and minerals.</p></details>
+  <details><summary>What if it doesn't work for me?</summary><p>60-day money-back guarantee. Email support@natureboom.com with your order number. Keep the bottles.</p></details>
+</div></section>
+
+<section class="sec final"><div class="wrap">
+  <img src="img/primal2.webp" alt="" style="width:200px;margin:0 auto 30px;filter:drop-shadow(0 40px 40px rgba(0,0,0,.5))">
+  <h2>Get your edge back.</h2>
+  <p>Most popular: 3 bottles for $109.95 — free US shipping, 60-day guarantee.</p>
+  <a class="btn iris-btn big" href="#buy">Choose your pack →</a>
+</div></section>
+
+<footer><div class="wrap"><div class="cols">
+  <div><a class="logo" href="index.html"><span class="nb">NB</span>natureboom</a><p style="margin-top:16px;max-width:300px;line-height:1.6">Premium botanical supplements. Nature, amplified.</p></div>
+  <div><h4>Shop</h4><ul><li><a href="index.html#shop">All products</a></li><li><a href="index.html#bundle">The Boom Box</a></li></ul></div>
+  <div><h4>Company</h4><ul><li><a href="index.html#why">About</a></li><li><a href="mailto:support@natureboom.com">Contact</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Refunds</a></li></ul></div>
+</div><div class="disc">© <span id="yr"></span> Natureboom. *These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Individual results vary. Consult your physician before starting any supplement.</div></div></footer>
+
+<div class="sticky" id="sticky"><div class="wrap"><div style="display:flex;align-items:center;gap:14px"><img src="img/primal2.webp" alt=""><span><b>Primal Boom</b> · <span class="stars">★★★★★</span> 4.8</span></div><a class="btn iris-btn" href="#buy">Choose your pack · from $42.95</a></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);let sel={q:3,p:109.95};
+function pick(el,q,p){sel={q,p};document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');$('#ptotal').textContent='$'+p.toFixed(2)}
+function buy(){let c={};try{c=JSON.parse(localStorage.getItem('nb_cart')||'{}')}catch(e){}c.primal=(c.primal||0)+sel.q;try{localStorage.setItem('nb_cart',JSON.stringify(c))}catch(e){}toast(sel.q+' × Primal Boom added — checkout coming soon')}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>{$('#sticky').classList.toggle('on',scrollY>900)});
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+$('#yr').textContent=new Date().getFullYear();
+</script>
+</body></html>

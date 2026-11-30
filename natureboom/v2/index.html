@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natureboom — Nature, Amplified.</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+.hero{position:relative;min-height:min(90vh,900px);display:grid;align-items:center;overflow:hidden;padding:50px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(52px,7.6vw,118px);line-height:.9;font-weight:900}
+.hero h1 em{font-style:italic;font-weight:600;color:var(--violet)}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:520px;margin:28px 0 36px;line-height:1.6}
+.stage{position:relative;height:680px;display:grid;place-items:center}
+.stage .ring{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#F4E9E3 60%,transparent 70%);box-shadow:inset 0 0 0 1px rgba(27,36,87,.08)}
+.stage .orbit{position:absolute;width:640px;height:640px;border-radius:50%;border:1px dashed rgba(122,61,200,.35);animation:spin 40s linear infinite}
+.stage .orbit:after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--iris)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage img.bottle{position:relative;width:340px;filter:drop-shadow(0 50px 50px rgba(27,36,87,.35));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px)}}
+.badge{position:absolute;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:12px;font-weight:800;box-shadow:var(--shadow);color:var(--navy)}
+.badge i{font-style:normal;background:var(--iris);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b1{left:0;top:18%}.b2{right:0;top:30%}.b3{left:6%;bottom:14%}.b4{right:4%;bottom:10%}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:56px}
+.pcard{--c:var(--navy);background:#fff;border-radius:var(--r);padding:22px 18px 24px;border:1px solid var(--line);position:relative;overflow:hidden;transition:.4s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.pcard:hover{transform:translateY(-10px);box-shadow:0 40px 60px -30px rgba(27,36,87,.4);border-color:var(--c)}
+.pcard .tag{position:absolute;top:14px;left:14px;background:var(--navy);color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;padding:6px 10px;border-radius:999px;z-index:2}
+.pcard .tag.hot{background:var(--iris)}
+.pcard .ph{height:240px;display:grid;place-items:center;background:radial-gradient(circle at 50% 70%,var(--blush),transparent 70%);border-radius:18px}
+.pcard img{height:220px;transition:.5s;filter:drop-shadow(0 20px 20px rgba(27,36,87,.2))}
+.pcard:hover img{transform:scale(1.06) rotate(-2deg)}
+.pcard h3{font-size:26px;line-height:1;margin:18px 0 6px;color:var(--c)}
+.pcard h3 small{display:block;font-family:Manrope;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+.pcard .price{display:flex;align-items:baseline;gap:8px;margin:14px 0;font-weight:800;font-size:22px;color:var(--navy)}
+.pcard .price s{color:var(--muted);font-weight:500;font-size:14px}
+.pcard .add{width:100%;background:var(--navy);color:#fff;padding:13px;border-radius:999px;font-weight:800;font-size:14px;transition:.3s}
+.pcard:hover .add{background:var(--iris)}
+.feature{background:var(--navy);color:#fff;overflow:hidden}
+.feature .row{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.feature h2{color:#fff;font-size:clamp(44px,6vw,86px);line-height:.95;font-weight:900}
+.feature h2 small{display:block;font-family:Manrope;font-weight:800;font-size:12px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:16px;background:var(--iris);-webkit-background-clip:text;background-clip:text;color:transparent}
+.feature p{font-size:18px;line-height:1.65;opacity:.85;max-width:520px;margin:24px 0 30px}
+.feature ul{list-style:none;display:grid;gap:10px;margin-bottom:32px;font-weight:600}
+.feature li:before{content:"◆";font-size:9px;margin-right:12px;color:#E07BFF;vertical-align:middle}
+.feature .pic{position:relative;display:grid;place-items:center}
+.feature .pic:before{content:"";position:absolute;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,#8A4DFF55,transparent 70%);filter:blur(20px)}
+.feature .pic img{width:min(380px,80%);position:relative;filter:drop-shadow(0 50px 50px rgba(0,0,0,.5))}
+.why .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:60px}
+.why .c{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;transition:.3s}
+.why .c:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.why .n{font-family:Fraunces,serif;font-size:46px;font-weight:900;line-height:1;background:var(--iris);-webkit-background-clip:text;background-clip:text;color:transparent}
+.why h3{font-size:22px;margin:14px 0 10px}
+.why p{color:var(--muted);line-height:1.55;font-size:15px}
+.marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:90px;overflow:hidden;white-space:nowrap}
+.marq div{display:inline-block;animation:tick 40s linear infinite;font-family:Fraunces,serif;font-size:56px;font-weight:900;padding:22px 0;color:var(--navy)}
+.marq span{margin:0 40px}.marq i{font-style:normal;background:var(--iris);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bundle .box{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:34px;padding:60px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.bundle .box:after{content:"SAVE 30%";position:absolute;right:-30px;top:34px;background:var(--iris);color:#fff;font-weight:800;padding:10px 60px;transform:rotate(35deg);letter-spacing:.1em;font-size:13px}
+.bundle .price{font-size:44px;font-weight:900;margin:20px 0;font-family:Fraunces,serif;color:var(--navy)}
+.bundle .price s{font-size:22px;color:var(--muted);font-family:Manrope;font-weight:500;margin-left:12px}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.rev .r{background:#fff;border-radius:var(--r);padding:30px;border:1px solid var(--line);position:relative}
+.rev .r:before{content:"“";position:absolute;font-family:Fraunces,serif;font-size:120px;line-height:1;color:#8A4DFF;opacity:.2;top:-6px;left:18px}
+.rev p{line-height:1.6;font-size:16px;position:relative}
+.rev .who{margin-top:18px;font-weight:800;font-size:13px;color:var(--navy)}.rev .who small{display:block;color:var(--muted);font-weight:500}
+.news{background:var(--blush);text-align:center}
+.news form{display:flex;max-width:520px;margin:34px auto 0;background:#fff;border-radius:999px;padding:6px;border:1px solid var(--line)}
+.news input{flex:1;border:0;background:none;padding:14px 22px;font:inherit;font-size:15px;outline:0}
+.news button{background:var(--navy);color:#fff;border-radius:999px;padding:14px 26px;font-weight:800}
+.ov{position:fixed;inset:0;background:rgba(27,36,87,.45);opacity:0;pointer-events:none;transition:.3s;z-index:90}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fff;z-index:100;transform:translateX(100%);transition:.45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 60px rgba(0,0,0,.2)}
+body.cart-open .ov{opacity:1;pointer-events:auto}body.cart-open .drawer{transform:none}
+.drawer .hd{display:flex;justify-content:space-between;align-items:center;padding:24px 26px;border-bottom:1px solid var(--line)}
+.drawer .items{flex:1;overflow:auto;padding:16px 26px}
+.ci{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ci img{height:70px;margin:auto}.ci b{display:block}.ci small{color:var(--muted)}
+.ci .q{display:flex;align-items:center;gap:8px;margin-top:8px}.ci .q button{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800}
+.drawer .ft{padding:22px 26px;border-top:1px solid var(--line)}
+.drawer .tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin-bottom:16px}
+.drawer .btn{width:100%}
+.empty{text-align:center;color:var(--muted);padding:60px 0}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}.stage{height:480px}.stage img.bottle{width:220px}.stage .ring{width:380px;height:380px}.stage .orbit{width:440px;height:440px}
+.grid{grid-template-columns:repeat(2,1fr)}.why .cols{grid-template-columns:1fr 1fr}.feature .row{grid-template-columns:1fr}.bundle .box{grid-template-columns:1fr;padding:34px}.rev{grid-template-columns:1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.why .cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ticker"><div>
+<span>Free US shipping over $75</span><span><i>◆</i></span><span>60-day money-back guarantee</span><span><i>◆</i></span><span>GMP-certified · Made in USA</span><span><i>◆</i></span><span>Nature, amplified.</span><span><i>◆</i></span>
+<span>Free US shipping over $75</span><span><i>◆</i></span><span>60-day money-back guarantee</span><span><i>◆</i></span><span>GMP-certified · Made in USA</span><span><i>◆</i></span><span>Nature, amplified.</span><span><i>◆</i></span>
+</div></div>
+<header><nav class="wrap">
+  <a class="logo" href="#"><span class="nb">NB</span>natureboom</a>
+  <ul><li><a href="#shop">Shop</a></li><li><a href="primal.html">Primal Boom</a></li><li><a href="#why">Why Natureboom</a></li><li><a href="#bundle">Bundle</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <button class="cartbtn" onclick="openCart()">Cart <b id="cnt">0</b></button>
+</nav></header>
+
+<section class="hero">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap">
+    <div>
+      <div class="kicker">Botanical formulas · 5 targeted blends</div>
+      <h1 style="margin-top:18px">Nature,<br><em>amplified</em>.<br><span class="iris">BOOM.</span></h1>
+      <p class="lead">Precision botanical formulas for the things men and women actually struggle with — vitality, blood sugar, bladder, hair and sleep. Clean labels. Loud results.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a class="btn iris-btn" href="primal.html">Shop Primal Boom →</a>
+        <a class="btn ghost" href="#shop">See the full line</a>
+      </div>
+      <div class="trust" style="margin-top:34px"><span>60-day guarantee</span><span>3rd-party tested</span><span>Non-GMO · Gluten-free</span><span>42,000+ customers</span></div>
+    </div>
+    <div class="stage">
+      <div class="ring"></div><div class="orbit"></div>
+      <img class="bottle" src="img/primal2.webp" alt="Primal Boom">
+      <div class="badge b1"><i>#1</i> Best seller</div>
+      <div class="badge b2">Clinically-dosed</div>
+      <div class="badge b3">60 capsules · 30 days</div>
+      <div class="badge b4"><i>★ 4.8</i> · 3,100 reviews</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec feature" id="primal"><div class="wrap row">
+  <div class="pic reveal"><img src="img/primal2.webp" alt="Primal Boom"></div>
+  <div class="reveal">
+    <h2><small>Men's Vitality Support</small>Primal<br>Boom</h2>
+    <p>The daily driver for men who want their edge back. Tongkat ali, fenugreek, zinc and maca — dosed to support healthy testosterone, stamina and drive.</p>
+    <ul><li>Supports healthy testosterone levels</li><li>Energy, drive & stamina</li><li>Lean muscle & recovery</li><li>Mood and confidence</li></ul>
+    <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn iris-btn" href="primal.html">See the full story · from $42.95</a><button class="btn ghost" style="color:#fff;border-color:#fff" onclick="addToCart('primal',1)">Add to cart</button></div>
+  </div>
+</div></section>
+
+<section class="sec" id="shop"><div class="wrap">
+  <div class="reveal"><div class="kicker">The lineup</div><h2 class="title">Pick your <span class="iris">Boom</span>.</h2>
+  <p class="sub">One bottle, one mission. Every formula is built around a single goal and dosed to actually hit it.</p></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="sec why" id="why" style="background:var(--blush)"><div class="wrap">
+  <div class="reveal"><div class="kicker">Why Natureboom</div><h2 class="title">Built louder than<br>the supplement aisle.</h2></div>
+  <div class="cols">
+    <div class="c reveal"><div class="n">01</div><h3>Clinically-dosed</h3><p>We use the amounts the studies used — not label-decoration “fairy dust” doses.</p></div>
+    <div class="c reveal"><div class="n">02</div><h3>Made in the USA</h3><p>Manufactured in GMP-certified, FDA-registered facilities. Every batch third-party tested.</p></div>
+    <div class="c reveal"><div class="n">03</div><h3>Clean label</h3><p>Non-GMO, gluten-free, no artificial fillers, dyes or preservatives. Vegetable capsules.</p></div>
+    <div class="c reveal"><div class="n">04</div><h3>60-day promise</h3><p>Not feeling the boom? Email us within 60 days and we refund you. No bottle return, no drama.</p></div>
+  </div>
+  <div class="marq"><div><span>PRIMAL <i>◆</i> GLUCO <i>◆</i> FLOW <i>◆</i> ROOT <i>◆</i> SLEEP <i>◆</i> NATURE, AMPLIFIED <i>◆</i> </span><span>PRIMAL <i>◆</i> GLUCO <i>◆</i> FLOW <i>◆</i> ROOT <i>◆</i> SLEEP <i>◆</i> NATURE, AMPLIFIED <i>◆</i> </span></div></div>
+</div></section>
+
+<section class="sec bundle" id="bundle"><div class="wrap">
+  <div class="box reveal">
+    <div><div class="kicker">The full stack</div><h2 class="title">The Boom Box.</h2>
+      <p class="sub">All five formulas. One box. Vitality, blood sugar, bladder, hair and sleep — covered for a full month.</p>
+      <div class="price">$149 <s>$214.95</s></div>
+      <button class="btn iris-btn" onclick="addToCart('bundle',1)">Add the Boom Box →</button>
+      <p style="margin-top:16px;font-size:13px;color:var(--muted)">Free shipping · Cancel anytime on subscription</p></div>
+    <img src="img/lineup.webp" alt="All five Natureboom bottles">
+  </div>
+</div></section>
+
+<section class="sec" id="reviews" style="padding-top:0"><div class="wrap">
+  <div class="reveal"><div class="kicker">Reviews</div><h2 class="title">Loud, happy customers.</h2></div>
+  <div class="rev">
+    <div class="r reveal"><div class="stars">★★★★★</div><p>Three weeks on Primal Boom and I'm back in the gym five days a week. Energy in the afternoon is just… there again.</p><div class="who">Daniel R.<small>Verified buyer · Primal Boom</small></div></div>
+    <div class="r reveal"><div class="stars">★★★★★</div><p>My afternoon crashes are gone. I take Gluco Boom with lunch and my energy stays flat and steady all day.</p><div class="who">Maria S.<small>Verified buyer · Gluco Boom</small></div></div>
+    <div class="r reveal"><div class="stars">★★★★★</div><p>Bought the Boom Box for me and my wife. The branding got me, the results kept me. Reordered twice.</p><div class="who">Kevin T.<small>Verified buyer · Boom Box</small></div></div>
+  </div>
+</div></section>
+
+<section class="sec faq" id="faq" style="padding-top:0"><div class="wrap">
+  <div class="reveal"><div class="kicker">FAQ</div><h2 class="title">Questions, answered.</h2></div>
+  <details open><summary>How long until I notice results?</summary><p>Most customers report changes within 2–4 weeks of consistent daily use. Botanicals build up — give each formula a full 60 days (which is exactly how long our guarantee runs).</p></details>
+  <details><summary>Can I take more than one Boom at a time?</summary><p>Yes. The formulas are designed to stack — that's the whole point of the Boom Box. If you take prescription medication, check with your doctor first.</p></details>
+  <details><summary>What's your refund policy?</summary><p>60 days, no questions, no returns. Email support@natureboom.com with your order number and we refund you.</p></details>
+  <details><summary>Where do you ship?</summary><p>USA, Canada, UK, EU and Australia. US orders over $75 ship free and arrive in 3–5 business days.</p></details>
+</div></section>
+
+<section class="sec news"><div class="wrap">
+  <h2 class="title">Join the Boom list.</h2><p class="sub" style="margin:auto">Early drops, 15% off your first order, zero spam.</p>
+  <form onsubmit="event.preventDefault();toast('You\'re on the list.');this.reset()"><input type="email" required placeholder="your@email.com"><button>Get 15% off</button></form>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="#"><span class="nb">NB</span>natureboom</a><p style="margin-top:16px;max-width:300px;line-height:1.6">Premium botanical supplements. Nature, amplified.</p></div>
+    <div><h4>Shop</h4><ul><li><a href="primal.html">Primal Boom</a></li><li><a href="#shop">Gluco Boom</a></li><li><a href="#shop">Flow Boom</a></li><li><a href="#shop">Root Boom</a></li><li><a href="#shop">Sleep Boom</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#why">About</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li><li><a href="mailto:support@natureboom.com">Contact</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#">Privacy policy</a></li><li><a href="#">Terms of service</a></li><li><a href="#">Refund policy</a></li><li><a href="#">Shipping</a></li></ul></div>
+  </div>
+  <div class="disc">© <span id="yr"></span> Natureboom. All rights reserved. *These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease. Consult your physician before starting any supplement, especially if pregnant, nursing, or taking medication.</div>
+</div></footer>
+
+<div class="ov" onclick="closeCart()"></div>
+<aside class="drawer">
+  <div class="hd"><h3>Your cart</h3><button onclick="closeCart()" style="font-size:26px">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="ft"><div class="tot"><span>Subtotal</span><span id="tot">$0.00</span></div><button class="btn iris-btn" onclick="toast('Checkout coming soon.')">Checkout →</button></div>
+</aside>
+<div class="toast" id="toast"></div>
+<script>
+const P={
+ primal:{name:"Primal Boom",sub:"Men's Vitality Support",c:"#1B2457",tag:"Best seller",hot:1,price:42.95,was:59,img:"img/primal2.webp"},
+ gluco:{name:"Gluco Boom",sub:"Blood Sugar Support",c:"#4C6A35",tag:"Top rated",price:42.95,was:59,img:"img/gluco.webp"},
+ flow:{name:"Flow Boom",sub:"Bladder Support",c:"#1C6A62",tag:"New",price:42.95,was:59,img:"img/flow.webp"},
+ root:{name:"Root Boom",sub:"Hair Support",c:"#7B2B2E",tag:"Fan favourite",price:42.95,was:59,img:"img/root.webp"},
+ sleep:{name:"Sleep Boom",sub:"Sleep Support",c:"#5A3A7A",tag:"Night mode",price:42.95,was:59,img:"img/sleep.webp"},
+ bundle:{name:"The Boom Box",sub:"All five formulas",price:149,img:"img/lineup.webp"}};
+const ids=["primal","gluco","flow","root","sleep"];const $=s=>document.querySelector(s);
+$("#grid").innerHTML=ids.map(k=>{const p=P[k];return `<div class="pcard reveal" style="--c:${p.c}" onclick="${k==='primal'?"location.href='primal.html'":`addToCart('${k}',1)`}">
+ <span class="tag ${p.hot?'hot':''}">${p.tag}</span><div class="ph"><img src="${p.img}" alt="${p.name}"></div>
+ <h3>${p.name}<small>${p.sub}</small></h3><div class="price">$${p.price} <s>$${p.was}</s></div>
+ <button class="add" onclick="event.stopPropagation();addToCart('${k}',1)">Add to cart</button></div>`}).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+let cart={};try{cart=JSON.parse(localStorage.getItem("nb_cart")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("nb_cart",JSON.stringify(cart))}catch(e){}render()}
+function addToCart(k,q){cart[k]=(cart[k]||0)+q;save();toast(P[k].name+" added");openCart()}
+function setQ(k,q){if(q<=0)delete cart[k];else cart[k]=q;save()}
+function render(){const ks=Object.keys(cart);let t=0,n=0;
+ $("#items").innerHTML=ks.length?ks.map(k=>{const p=P[k],q=cart[k];t+=p.price*q;n+=q;return `<div class="ci"><img src="${p.img}"><div><b>${p.name}</b><small>${p.sub}</small><div class="q"><button onclick="setQ('${k}',${q-1})">−</button><span>${q}</span><button onclick="setQ('${k}',${q+1})">+</button></div></div><b>$${(p.price*q).toFixed(2)}</b></div>`}).join(""):`<div class="empty">Your cart is empty.</div>`;
+ $("#tot").textContent="$"+t.toFixed(2);$("#cnt").textContent=n}
+function openCart(){document.body.classList.add("cart-open")}function closeCart(){document.body.classList.remove("cart-open")}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
+render();$("#yr").textContent=new Date().getFullYear();
+</script>
+</body></html>
