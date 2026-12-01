@@ -112,7 +112,7 @@ body.cart-open .ov{opacity:1;pointer-events:auto}body.cart-open .drawer{transfor
     </div>
     <div class="stage">
       <div class="ring"></div><div class="orbit"></div>
-      <img class="bottle" src="img/primal2.webp" alt="Primal Boom">
+      <img class="bottle" src="img/primal.webp" alt="Primal Boom">
       <div class="badge b1"><i>#1</i> Best seller</div>
       <div class="badge b2">Clinically-dosed</div>
       <div class="badge b3">60 capsules · 30 days</div>
@@ -122,7 +122,7 @@ body.cart-open .ov{opacity:1;pointer-events:auto}body.cart-open .drawer{transfor
 </section>
 
 <section class="sec feature" id="primal"><div class="wrap row">
-  <div class="pic reveal"><img src="img/primal2.webp" alt="Primal Boom"></div>
+  <div class="pic reveal"><img src="img/primal.webp" alt="Primal Boom"></div>
   <div class="reveal">
     <h2><small>Men's Vitality Support</small>Primal<br>Boom</h2>
     <p>The daily driver for men who want their edge back. Tongkat ali, fenugreek, zinc and maca — dosed to support healthy testosterone, stamina and drive.</p>
@@ -200,11 +200,11 @@ body.cart-open .ov{opacity:1;pointer-events:auto}body.cart-open .drawer{transfor
 <div class="toast" id="toast"></div>
 <script>
 const P={
- primal:{name:"Primal Boom",sub:"Men's Vitality Support",c:"#1B2457",tag:"Best seller",hot:1,price:42.95,was:59,img:"img/primal2.webp"},
- gluco:{name:"Gluco Boom",sub:"Blood Sugar Support",c:"#4C6A35",tag:"Top rated",price:42.95,was:59,img:"img/gluco.webp"},
- flow:{name:"Flow Boom",sub:"Bladder Support",c:"#1C6A62",tag:"New",price:42.95,was:59,img:"img/flow.webp"},
- root:{name:"Root Boom",sub:"Hair Support",c:"#7B2B2E",tag:"Fan favourite",price:42.95,was:59,img:"img/root.webp"},
- sleep:{name:"Sleep Boom",sub:"Sleep Support",c:"#5A3A7A",tag:"Night mode",price:42.95,was:59,img:"img/sleep.webp"},
+ primal:{name:"Primal Boom",sub:"Men's Vitality Support",c:"#1B2457",tag:"Best seller",hot:1,price:42.95,was:59,img:"img/primal.webp"},
+ gluco:{name:"Gluco Boom",sub:"Blood Sugar Support",c:"#1B2457",tag:"Top rated",price:42.95,was:59,img:"img/gluco.webp"},
+ flow:{name:"Flow Boom",sub:"Bladder Support",c:"#1B2457",tag:"New",price:42.95,was:59,img:"img/flow.webp"},
+ root:{name:"Root Boom",sub:"Hair Support",c:"#1B2457",tag:"Fan favourite",price:42.95,was:59,img:"img/root.webp"},
+ sleep:{name:"Sleep Boom",sub:"Restful Sleep Support",c:"#1B2457",tag:"Night mode",price:42.95,was:59,img:"img/sleep.webp"},
  bundle:{name:"The Boom Box",sub:"All five formulas",price:149,img:"img/lineup.webp"}};
 const ids=["primal","gluco","flow","root","sleep"];const $=s=>document.querySelector(s);
 $("#grid").innerHTML=ids.map(k=>{const p=P[k];return `<div class="pcard reveal" style="--c:${p.c}" onclick="${k==='primal'?"location.href='primal.html'":`addToCart('${k}',1)`}">
